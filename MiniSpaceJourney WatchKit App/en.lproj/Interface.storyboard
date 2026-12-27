@@ -11,7 +11,7 @@
             <objects>
                 <controller identifier="MainMenu" title="Menu" backgroundImage="space" fullScreen="YES" id="kfn-Bo-AGf" customClass="MainMenuController" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target">
                     <items>
-                        <label width="1" height="80" alignment="left" text="Mini Space Journey" textAlignment="center" numberOfLines="2" id="YYM-0V-GaN">
+                        <label width="1" height="56" alignment="left" text="Mini Space Journey" textAlignment="center" numberOfLines="2" id="YYM-0V-GaN">
                             <fontDescription key="font" style="UICTFontTextStyleTitle3"/>
                         </label>
                         <label height="30" alignment="left" text="Highest score: 0" id="4gk-lV-rf4"/>
@@ -22,18 +22,25 @@
                                 <segue destination="AgC-eL-Hgc" kind="push" id="Vy2-YZ-CVT"/>
                             </connections>
                         </button>
-                        <button width="1" alignment="left" hidden="YES" title="Settings" id="UAF-QU-lXC">
-                            <fontDescription key="font" type="system" pointSize="20"/>
-                            <connections>
-                                <segue destination="mZe-Cs-aIe" kind="push" id="yse-sB-mfv"/>
-                            </connections>
-                        </button>
+                        <group width="1" alignment="left" id="MnG-Gr-001">
+                            <items>
+                                <button width="0.5" alignment="left" title="🏆" id="LbM-Bt-001">
+                                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <fontDescription key="font" type="system" pointSize="20"/>
+                                    <connections>
+                                        <segue destination="LbC-Vc-001" kind="push" id="LbM-Sg-001"/>
+                                    </connections>
+                                </button>
+                                <button width="0.5" alignment="left" title="⚙️" id="UAF-QU-lXC">
+                                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <fontDescription key="font" type="system" pointSize="20"/>
+                                    <connections>
+                                        <segue destination="mZe-Cs-aIe" kind="push" id="yse-sB-mfv"/>
+                                    </connections>
+                                </button>
+                            </items>
+                        </group>
                     </items>
-                    <variation key="default">
-                        <mask key="items">
-                            <exclude reference="UAF-QU-lXC"/>
-                        </mask>
-                    </variation>
                     <connections>
                         <outlet property="highestScoreLabel" destination="4gk-lV-rf4" id="cye-eF-ben"/>
                     </connections>
