@@ -68,6 +68,11 @@
                                         <action selector="swipedRight:" destination="AgC-eL-Hgc" id="l0D-zs-zTH"/>
                                     </connections>
                                 </swipeGestureRecognizer>
+                                <tapGestureRecognizer id="TpG-Rc-001">
+                                    <connections>
+                                        <action selector="tapped:" destination="AgC-eL-Hgc" id="TpG-Ac-001"/>
+                                    </connections>
+                                </tapGestureRecognizer>
                             </gestureRecognizers>
                         </spriteKitScene>
                     </items>

@@ -13,64 +13,67 @@ import Foundation
 class GameScreenController: WKInterfaceController, WKCrownDelegate {
 
     @IBOutlet var skInterface: WKInterfaceSKScene!
-    
-    public var crownSensivity:Double = 25.0
-    
-    var gameScene:GameScene!
-    
+
+    var gameScene: GameScene!
+
     override func awake(withContext context: Any?) {
         super.awake(withContext: context)
-        
-        // start listening to crown
-        crownSequencer.delegate = self
-        crownSequencer.focus()
-        
-        // Load the SKScene from 'GameScene.sks'
-        if let scene = GameScene(fileNamed: "GameScene") {
-            
-            gameScene = scene
-            
-            // Set the scale mode to scale to fit the window
-            scene.scaleMode = .aspectFill
-            
-            // Present the scene
-            self.skInterface.presentScene(scene)
-            
-            // Use a value that will maintain a consistent frame rate
-            self.skInterface.preferredFramesPerSecond = 30
-        }
-    }
-    
-    func crownDidRotate(_ crownSequencer: WKCrownSequencer?, rotationalDelta: Double) {
-        
-        // convert crown rotation to CGFloat
-        let step   = NSNumber.init(value: rotationalDelta * crownSensivity).floatValue
-        let cgStep = CGFloat(step)
-        
-        WKInterfaceDevice.current().play(.click)
 
-        gameScene.moveSpaceshipBy(amountX: cgStep, amountY: 0)
+        crownSequencer.delegate = self
+
+        let scene = GameScene(size: WKInterfaceDevice.current().screenBounds.size)
+        scene.scaleMode = .aspectFill
+        scene.onEvent = { event in
+            let haptic: WKHapticType?
+            switch event {
+            case .kill: haptic = nil
+            case .hit: haptic = .directionDown
+            case .powerUp: haptic = .directionUp
+            case .bomb: haptic = .notification
+            case .wave: haptic = .start
+            case .bossDown: haptic = .success
+            case .gameOver: haptic = .failure
+            }
+            if let haptic = haptic { WKInterfaceDevice.current().play(haptic) }
+        }
+        gameScene = scene
+
+        skInterface.presentScene(scene)
+        scene.start()
+
+        NotificationCenter.default.addObserver(self, selector: #selector(pauseGame), name: WKExtension.applicationWillResignActiveNotification, object: nil)
+        skInterface.preferredFramesPerSecond = 60
     }
-    
-    // @todo: add pause/unpause by touches
+
+    func crownDidRotate(_ crownSequencer: WKCrownSequencer?, rotationalDelta: Double) {
+        gameScene.steer(by: CGFloat(rotationalDelta))
+    }
+
+    @IBAction func tapped(_ sender: Any) {
+        gameScene.tap()
+    }
 
     @IBAction func swipedRight(_ sender: Any) {
-        
-        WKInterfaceController.reloadRootPageControllers(
-            withNames: ["MainMenu"], contexts: [], orientation: .horizontal, pageIndex: 0
-        )
-        
-        self.pushController(withName: "MainMenu", context: nil)
+        pop()
     }
-    
+
+    @objc private func pauseGame() {
+        gameScene.pause()
+    }
+
     override func willActivate() {
-        // This method is called when watch view controller is about to be visible to user
         super.willActivate()
+        crownSequencer.focus()
     }
-    
+
+    override func didAppear() {
+        super.didAppear()
+        crownSequencer.focus()
+    }
+
     override func didDeactivate() {
-        // This method is called when watch view controller is no longer visible
         super.didDeactivate()
+        pauseGame()
     }
 
 }

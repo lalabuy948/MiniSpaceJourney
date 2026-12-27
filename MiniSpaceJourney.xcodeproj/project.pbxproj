@@ -13,9 +13,7 @@
 		8C3188AA234BBE5200CCC78E /* MiniSpaceJourney WatchKit Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8C3188A9234BBE5200CCC78E /* MiniSpaceJourney WatchKit Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8C3188B1234BBE5200CCC78E /* ExtensionDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3188B0234BBE5200CCC78E /* ExtensionDelegate.swift */; };
 		8C3188B3234BBE5200CCC78E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8C3188B2234BBE5200CCC78E /* Assets.xcassets */; };
-		8C3188C6234BC12200CCC78E /* explosion.sks in Resources */ = {isa = PBXBuildFile; fileRef = 8C3188C5234BC12200CCC78E /* explosion.sks */; };
 		8C3188C9234BC13000CCC78E /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3188C7234BC13000CCC78E /* GameScene.swift */; };
-		8C3188CA234BC13000CCC78E /* GameScene.sks in Resources */ = {isa = PBXBuildFile; fileRef = 8C3188C8234BC13000CCC78E /* GameScene.sks */; };
 		8C3188D8234BC3F200CCC78E /* SettingsMenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3188D5234BC3F200CCC78E /* SettingsMenuController.swift */; };
 		8C3188D9234BC3F200CCC78E /* MainMenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3188D6234BC3F200CCC78E /* MainMenuController.swift */; };
 		8C3188DA234BC3F200CCC78E /* GameScreenController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3188D7234BC3F200CCC78E /* GameScreenController.swift */; };
@@ -76,9 +74,7 @@
 		8C3188B0234BBE5200CCC78E /* ExtensionDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionDelegate.swift; sourceTree = "<group>"; };
 		8C3188B2234BBE5200CCC78E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8C3188B4234BBE5200CCC78E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		8C3188C5234BC12200CCC78E /* explosion.sks */ = {isa = PBXFileReference; lastKnownFileType = file.sks; path = explosion.sks; sourceTree = "<group>"; };
 		8C3188C7234BC13000CCC78E /* GameScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
-		8C3188C8234BC13000CCC78E /* GameScene.sks */ = {isa = PBXFileReference; lastKnownFileType = file.sks; path = GameScene.sks; sourceTree = "<group>"; };
 		8C3188D5234BC3F200CCC78E /* SettingsMenuController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SettingsMenuController.swift; sourceTree = "<group>"; };
 		8C3188D6234BC3F200CCC78E /* MainMenuController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainMenuController.swift; sourceTree = "<group>"; };
 		8C3188D7234BC3F200CCC78E /* GameScreenController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameScreenController.swift; sourceTree = "<group>"; };
@@ -131,10 +127,8 @@
 			children = (
 				8C3188DB234BC40100CCC78E /* Helper */,
 				8C3188D4234BC3F200CCC78E /* Controller */,
-				8C3188C8234BC13000CCC78E /* GameScene.sks */,
 				8C3188C7234BC13000CCC78E /* GameScene.swift */,
 				8C3188B0234BBE5200CCC78E /* ExtensionDelegate.swift */,
-				8C3188C5234BC12200CCC78E /* explosion.sks */,
 				8C113881237235AB00BE5C4B /* Starfield.sks */,
 				8C3188B2234BBE5200CCC78E /* Assets.xcassets */,
 				8C3188B4234BBE5200CCC78E /* Info.plist */,
@@ -277,10 +271,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				8C3188B3234BBE5200CCC78E /* Assets.xcassets in Resources */,
-				8C3188CA234BC13000CCC78E /* GameScene.sks in Resources */,
 				8C113882237235AB00BE5C4B /* Starfield.sks in Resources */,
 				8C3188DE234BC49700CCC78E /* Assets.xcassets in Resources */,
-				8C3188C6234BC12200CCC78E /* explosion.sks in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
