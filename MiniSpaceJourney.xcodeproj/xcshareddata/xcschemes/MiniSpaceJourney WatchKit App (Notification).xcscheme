@@ -61,7 +61,6 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "8C318899234BBE5100CCC78E"
             BuildableName = "MiniSpaceJourney WatchKit App.app"
-            BlueprintName = "MiniSpaceJourney WatchKit App"
             ReferencedContainer = "container:MiniSpaceJourney.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -79,7 +78,6 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "8C318899234BBE5100CCC78E"
             BuildableName = "MiniSpaceJourney WatchKit App.app"
-            BlueprintName = "MiniSpaceJourney WatchKit App"
             ReferencedContainer = "container:MiniSpaceJourney.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
