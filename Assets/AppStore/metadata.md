@@ -45,7 +45,11 @@ MADE FOR THE WATCH
 • Sound effects that you can turn off
 • The game pauses when you lower your wrist
 
-No ads. No accounts. No in-app purchases.
+SHOW OFF
+• Pick a ship skin in the Hangar
+• Share a score card with your name, score and ship after each run
+
+No ads. No accounts. Ship skins are optional one-time purchases and change only the look of your ship.
 
 ## Keywords [100]
 
@@ -61,6 +65,8 @@ Mini Space Journey 2.0 is a full rebuild.
 • Three lives and a x5 combo multiplier
 • Game Center leaderboards for everyone and for friends
 • Settings: Digital Crown sensitivity and sound on/off
+• Hangar: optional ship skins
+• Share a score card after each run
 • Sound effects, new explosions, screen shake and smoother steering
 • Now requires watchOS 9 or later
 
@@ -76,6 +82,27 @@ Mini Space Journey 2.0 is a full rebuild.
 | 368x448 | Series 4 to 6 and SE (44mm) |
 
 The 410x502 set is rendered from the game scene at native resolution. The other sizes are scaled and cropped from it. The clock in the corner is added to match how the game looks on a watch.
+
+## In-app purchases
+
+Create each one as a non-consumable. The product IDs are in `Helper/Store.swift`.
+
+| Reference name | Product ID | Suggested price |
+| --- | --- | --- |
+| Comet skin | `si.popov.daniil.MiniSpaceJourney.skin.comet` | 0.99 |
+| Nebula skin | `si.popov.daniil.MiniSpaceJourney.skin.nebula` | 0.99 |
+| Solar skin | `si.popov.daniil.MiniSpaceJourney.skin.solar` | 0.99 |
+| Falcon skin | `si.popov.daniil.MiniSpaceJourney.skin.falcon` | 1.99 |
+| Falcon Azure skin | `si.popov.daniil.MiniSpaceJourney.skin.falconazure` | 1.99 |
+| Falcon Viper skin | `si.popov.daniil.MiniSpaceJourney.skin.falconviper` | 1.99 |
+| Titan skin | `si.popov.daniil.MiniSpaceJourney.skin.titan` | 2.99 |
+| Titan Crimson skin | `si.popov.daniil.MiniSpaceJourney.skin.titancrimson` | 2.99 |
+| Titan Arctic skin | `si.popov.daniil.MiniSpaceJourney.skin.titanarctic` | 2.99 |
+| Void skin | `si.popov.daniil.MiniSpaceJourney.skin.void` | 3.99 |
+| Void Ember skin | `si.popov.daniil.MiniSpaceJourney.skin.voidember` | 3.99 |
+| Void Aurora skin | `si.popov.daniil.MiniSpaceJourney.skin.voidaurora` | 3.99 |
+
+Comet, Nebula and Solar are colourways of the classic ship. Falcon, Titan and Void are new ship models, each with two colourways.
 
 ## Game Center
 
