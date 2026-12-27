@@ -60,6 +60,13 @@ final class GameScene: SKScene {
     }
 
     private static let waveLength: CGFloat = 18
+    private static let wavesPerSet = 3
+    private typealias AlienSet = (rock: String, saucer: String, station: String, space: String)
+    private static let alienSets: [AlienSet] = [
+        ("alien", "alien2", "alien3", "space"),
+        ("retroRock", "retroSaucer", "retroStation", "retroSpace"),
+        ("warpRock", "warpSaucer", "warpStation", "warpSpace")
+    ]
     private static let shareZone: CGFloat = 0.8
     private static let bossEvery = 5
     private static let maxLives = 3
@@ -106,6 +113,8 @@ final class GameScene: SKScene {
     private var lastUpdate: TimeInterval = 0
     private var targetX: CGFloat = 0
     private var wave = 0
+    private var setIndex = 0
+    private var alienSet: AlienSet { GameScene.alienSets[setIndex] }
     private var waveTime: CGFloat = 0
     private var bossDelay: CGFloat = 0
     private var spawnTimer: CGFloat = 0
@@ -201,7 +210,7 @@ final class GameScene: SKScene {
             stars.append((star, 16 * depth * u))
         }
 
-        [shipImage, "alien", "alien2", "alien3", "torpedo", "gameOver"].forEach { textures[$0] = SKTexture(imageNamed: $0) }
+        ([shipImage, "torpedo", "gameOver"] + GameScene.alienSets.flatMap { [$0.rock, $0.saucer, $0.station] }).forEach { textures[$0] = SKTexture(imageNamed: $0) }
         SKTexture.preload(Array(textures.values) + [sparkTexture]) {}
 
         addChild(world)
@@ -465,6 +474,16 @@ final class GameScene: SKScene {
         wave += 1
         waveTime = 0
         spawnTimer = 1.2
+        let nextSet = (wave - 1) / GameScene.wavesPerSet % GameScene.alienSets.count
+        if nextSet != setIndex {
+            setIndex = nextSet
+            let space = SKTexture(imageNamed: alienSet.space)
+            backdrop.run(.sequence([
+                .colorize(withColorBlendFactor: 1, duration: 0.4),
+                .setTexture(space),
+                .colorize(withColorBlendFactor: 0.55, duration: 0.4)
+            ]))
+        }
         if wave % GameScene.bossEvery == 0 {
             bossDelay = 2.2
             banner("WARNING", color: .red)
@@ -480,15 +499,15 @@ final class GameScene: SKScene {
         let enemy: Enemy
 
         if boss == nil && wave >= 3 && roll < 15 {
-            enemy = Enemy(node: sprite("alien3", width: 34 * u), kind: .station, hp: wave >= 8 ? 4 : 3, speed: fallSpeed * 0.55, points: 50)
+            enemy = Enemy(node: sprite(alienSet.station, width: 34 * u), kind: .station, hp: wave >= 8 ? 4 : 3, speed: fallSpeed * 0.55, points: 50)
         } else if boss == nil && wave >= 2 && roll < 45 {
-            enemy = Enemy(node: sprite("alien2", width: 32 * u), kind: .saucer, hp: wave >= 6 ? 2 : 1, speed: fallSpeed * 0.8, points: 25)
+            enemy = Enemy(node: sprite(alienSet.saucer, width: 32 * u), kind: .saucer, hp: wave >= 6 ? 2 : 1, speed: fallSpeed * 0.8, points: 25)
             enemy.sway = .random(in: 16...38) * u
             enemy.fireTimer = .random(in: 0.6...1.6)
         } else {
             let width = CGFloat.random(in: 20...34) * u
             let isBig = width > 29 * u && wave >= 3
-            enemy = Enemy(node: sprite("alien", width: width), kind: .rock, hp: isBig ? 2 : 1, speed: fallSpeed * .random(in: 0.85...1.2), points: isBig ? 20 : 10)
+            enemy = Enemy(node: sprite(alienSet.rock, width: width), kind: .rock, hp: isBig ? 2 : 1, speed: fallSpeed * .random(in: 0.85...1.2), points: isBig ? 20 : 10)
             enemy.spin = .random(in: -2...2)
         }
 
@@ -507,7 +526,7 @@ final class GameScene: SKScene {
 
     private func spawnBoss() {
         let tier = wave / GameScene.bossEvery
-        let enemy = Enemy(node: sprite("alien2", width: 84 * u), kind: .boss, hp: 30 + 20 * tier, speed: 45 * u, points: 500 * tier)
+        let enemy = Enemy(node: sprite(alienSet.saucer, width: 84 * u), kind: .boss, hp: 30 + 20 * tier, speed: 45 * u, points: 500 * tier)
         let node = enemy.node
         node.color = .red
         node.colorBlendFactor = 0.35
