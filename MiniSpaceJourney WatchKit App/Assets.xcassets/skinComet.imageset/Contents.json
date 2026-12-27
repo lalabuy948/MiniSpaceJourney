@@ -1,0 +1,23 @@
+{
+  "images": [
+    {
+      "filename": "skinComet.png",
+      "idiom": "universal",
+      "scale": "1x"
+    },
+    {
+      "filename": "skinComet@2x.png",
+      "idiom": "universal",
+      "scale": "2x"
+    },
+    {
+      "filename": "skinComet@3x.png",
+      "idiom": "universal",
+      "scale": "3x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
