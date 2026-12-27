@@ -25,20 +25,25 @@ class GameScreenController: WKInterfaceController, WKCrownDelegate {
 
         let scene = GameScene(size: WKInterfaceDevice.current().screenBounds.size)
         scene.scaleMode = .aspectFill
-        scene.onEvent = { event in
+        let isSoundOn = SettingsMenuController.isSoundOn
+        scene.onEvent = { [unowned scene] event in
             let haptic: WKHapticType?
+            let sound: String
             switch event {
-            case .kill: haptic = nil
-            case .hit: haptic = .directionDown
-            case .powerUp: haptic = .directionUp
-            case .bomb: haptic = .notification
-            case .wave: haptic = .start
-            case .bossDown: haptic = .success
+            case .kill: (haptic, sound) = (nil, "kill")
+            case .hit: (haptic, sound) = (.directionDown, "hit")
+            case .powerUp: (haptic, sound) = (.directionUp, "powerup")
+            case .bomb: (haptic, sound) = (.notification, "bomb")
+            case .wave: (haptic, sound) = (.start, "wave")
+            case .bossDown: (haptic, sound) = (.success, "boss")
             case .gameOver(let score):
-                haptic = .failure
+                (haptic, sound) = (.failure, "gameover")
                 GameCenter.submit(score)
             }
             if let haptic = haptic { WKInterfaceDevice.current().play(haptic) }
+            if isSoundOn {
+                scene.run(.playSoundFileNamed(sound + ".wav", waitForCompletion: false))
+            }
         }
         gameScene = scene
 

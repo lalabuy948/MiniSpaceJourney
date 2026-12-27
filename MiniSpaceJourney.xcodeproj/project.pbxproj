@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AB00000127A0000100CCC78E /* kill.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB00000227A0000100CCC78E /* kill.wav */; };
+		AB00001127A0000100CCC78E /* hit.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB00001227A0000100CCC78E /* hit.wav */; };
+		AB00002127A0000100CCC78E /* powerup.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB00002227A0000100CCC78E /* powerup.wav */; };
+		AB00003127A0000100CCC78E /* bomb.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB00003227A0000100CCC78E /* bomb.wav */; };
+		AB00004127A0000100CCC78E /* boss.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB00004227A0000100CCC78E /* boss.wav */; };
+		AB00005127A0000100CCC78E /* gameover.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB00005227A0000100CCC78E /* gameover.wav */; };
+		AB00006127A0000100CCC78E /* wave.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB00006227A0000100CCC78E /* wave.wav */; };
 		AA00000127A0000100CCC78E /* GameCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000227A0000100CCC78E /* GameCenter.swift */; };
 		AA00000327A0000100CCC78E /* LeaderboardController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000427A0000100CCC78E /* LeaderboardController.swift */; };
 		8C113882237235AB00BE5C4B /* Starfield.sks in Resources */ = {isa = PBXBuildFile; fileRef = 8C113881237235AB00BE5C4B /* Starfield.sks */; };
@@ -67,6 +74,13 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		AB00000227A0000100CCC78E /* kill.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = kill.wav; sourceTree = "<group>"; };
+		AB00001227A0000100CCC78E /* hit.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hit.wav; sourceTree = "<group>"; };
+		AB00002227A0000100CCC78E /* powerup.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = powerup.wav; sourceTree = "<group>"; };
+		AB00003227A0000100CCC78E /* bomb.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = bomb.wav; sourceTree = "<group>"; };
+		AB00004227A0000100CCC78E /* boss.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = boss.wav; sourceTree = "<group>"; };
+		AB00005227A0000100CCC78E /* gameover.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = gameover.wav; sourceTree = "<group>"; };
+		AB00006227A0000100CCC78E /* wave.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = wave.wav; sourceTree = "<group>"; };
 		AA00000227A0000100CCC78E /* GameCenter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameCenter.swift; sourceTree = "<group>"; };
 		AA00000427A0000100CCC78E /* LeaderboardController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LeaderboardController.swift; sourceTree = "<group>"; };
 		AA00000527A0000100CCC78E /* MiniSpaceJourney WatchKit Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "MiniSpaceJourney WatchKit Extension.entitlements"; sourceTree = "<group>"; };
@@ -98,6 +112,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		AB00009927A0000100CCC78E /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				AB00000227A0000100CCC78E /* kill.wav */,
+				AB00001227A0000100CCC78E /* hit.wav */,
+				AB00002227A0000100CCC78E /* powerup.wav */,
+				AB00003227A0000100CCC78E /* bomb.wav */,
+				AB00004227A0000100CCC78E /* boss.wav */,
+				AB00005227A0000100CCC78E /* gameover.wav */,
+				AB00006227A0000100CCC78E /* wave.wav */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
 		8C31888F234BBE5100CCC78E = {
 			isa = PBXGroup;
 			children = (
@@ -135,6 +163,7 @@
 				8C3188C7234BC13000CCC78E /* GameScene.swift */,
 				8C3188B0234BBE5200CCC78E /* ExtensionDelegate.swift */,
 				AA00000527A0000100CCC78E /* MiniSpaceJourney WatchKit Extension.entitlements */,
+				AB00009927A0000100CCC78E /* Sounds */,
 				8C113881237235AB00BE5C4B /* Starfield.sks */,
 				8C3188B2234BBE5200CCC78E /* Assets.xcassets */,
 				8C3188B4234BBE5200CCC78E /* Info.plist */,
@@ -279,6 +308,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				8C3188B3234BBE5200CCC78E /* Assets.xcassets in Resources */,
+				AB00000127A0000100CCC78E /* kill.wav in Resources */,
+				AB00001127A0000100CCC78E /* hit.wav in Resources */,
+				AB00002127A0000100CCC78E /* powerup.wav in Resources */,
+				AB00003127A0000100CCC78E /* bomb.wav in Resources */,
+				AB00004127A0000100CCC78E /* boss.wav in Resources */,
+				AB00005127A0000100CCC78E /* gameover.wav in Resources */,
+				AB00006127A0000100CCC78E /* wave.wav in Resources */,
 				8C113882237235AB00BE5C4B /* Starfield.sks in Resources */,
 				8C3188DE234BC49700CCC78E /* Assets.xcassets in Resources */,
 			);

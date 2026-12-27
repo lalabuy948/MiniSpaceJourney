@@ -55,10 +55,16 @@
                                 <action selector="sensitivityChanged:" destination="mZe-Cs-aIe" id="StG-Ac-001"/>
                             </connections>
                         </slider>
+                        <switch width="1" alignment="left" value="YES" title="Sound" id="StG-Sw-001">
+                            <connections>
+                                <action selector="soundChanged:" destination="mZe-Cs-aIe" id="StG-Ac-002"/>
+                            </connections>
+                        </switch>
                     </items>
                     <connections>
                         <outlet property="valueLabel" destination="StG-Vl-001" id="StG-O1-001"/>
                         <outlet property="slider" destination="StG-Sl-001" id="StG-O2-001"/>
+                        <outlet property="soundSwitch" destination="StG-Sw-001" id="StG-O3-001"/>
                     </connections>
                 </controller>
             </objects>

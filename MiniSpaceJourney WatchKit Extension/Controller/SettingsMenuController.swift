@@ -18,14 +18,26 @@ class SettingsMenuController: WKInterfaceController {
         return stored > 0 ? stored : 1
     }
 
+    static let soundKey = "MiniSpaceJourneySound"
+
+    static var isSoundOn: Bool {
+        UserDefaults.standard.object(forKey: soundKey) as? Bool ?? true
+    }
+
     @IBOutlet var valueLabel: WKInterfaceLabel!
     @IBOutlet var slider: WKInterfaceSlider!
+    @IBOutlet var soundSwitch: WKInterfaceSwitch!
 
     override func awake(withContext context: Any?) {
         super.awake(withContext: context)
         let value = SettingsMenuController.crownSensitivity
         slider.setValue(Float(value))
+        soundSwitch.setOn(SettingsMenuController.isSoundOn)
         show(value)
+    }
+
+    @IBAction func soundChanged(_ isOn: Bool) {
+        UserDefaults.standard.set(isOn, forKey: SettingsMenuController.soundKey)
     }
 
     @IBAction func sensitivityChanged(_ value: Float) {

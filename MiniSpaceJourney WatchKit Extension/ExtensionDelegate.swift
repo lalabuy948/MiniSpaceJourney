@@ -7,11 +7,14 @@
 //
 
 import WatchKit
+import AVFoundation
 
 class ExtensionDelegate: NSObject, WKExtensionDelegate {
 
     func applicationDidFinishLaunching() {
         GameCenter.authenticate()
+        // ambient audio mixes with the music of the user
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
     }
 
     func applicationDidBecomeActive() {
