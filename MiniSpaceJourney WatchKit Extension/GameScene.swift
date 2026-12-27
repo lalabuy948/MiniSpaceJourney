@@ -127,9 +127,11 @@ final class GameScene: SKScene {
     private var multiplier: Int { min(5, 1 + combo / 6) }
 
     private let shipImage: String
+    private let flameColor: SKColor
 
-    init(size: CGSize, shipImage: String = "shuttle") {
+    init(size: CGSize, shipImage: String = "shuttle", flameColor: SKColor = GameScene.orange) {
         self.shipImage = shipImage
+        self.flameColor = flameColor
         super.init(size: size)
         anchorPoint = CGPoint(x: 0.5, y: 0.5)
         backgroundColor = .black
@@ -215,7 +217,7 @@ final class GameScene: SKScene {
         flame.particleScale = 0.22 * u
         flame.particleScaleSpeed = -0.6 * u
         flame.particleAlphaSpeed = -4
-        flame.particleColor = GameScene.orange
+        flame.particleColor = flameColor
         flame.particleColorBlendFactor = 1
         flame.particleBlendMode = .add
         flame.position = CGPoint(x: 0, y: -ship.size.height * 0.42)

@@ -24,7 +24,8 @@ class GameScreenController: WKInterfaceController, WKCrownDelegate {
         crownSensitivity = SettingsMenuController.crownSensitivity
 
         let skin = Skins.selected
-        let scene = GameScene(size: WKInterfaceDevice.current().screenBounds.size, shipImage: skin.image)
+        let scene = GameScene(size: WKInterfaceDevice.current().screenBounds.size, shipImage: skin.image,
+                              flameColor: UIColor(red: skin.flame.red, green: skin.flame.green, blue: skin.flame.blue, alpha: 1))
         scene.scaleMode = .aspectFill
         let isSoundOn = SettingsMenuController.isSoundOn
         scene.onEvent = { [unowned scene] event in
