@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA00000127A0000100CCC78E /* GameCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000227A0000100CCC78E /* GameCenter.swift */; };
+		AA00000327A0000100CCC78E /* LeaderboardController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000427A0000100CCC78E /* LeaderboardController.swift */; };
 		8C113882237235AB00BE5C4B /* Starfield.sks in Resources */ = {isa = PBXBuildFile; fileRef = 8C113881237235AB00BE5C4B /* Starfield.sks */; };
 		8C31889B234BBE5100CCC78E /* MiniSpaceJourney WatchKit App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 8C31889A234BBE5100CCC78E /* MiniSpaceJourney WatchKit App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8C3188A3234BBE5200CCC78E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8C3188A2234BBE5200CCC78E /* Assets.xcassets */; };
@@ -65,6 +67,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		AA00000227A0000100CCC78E /* GameCenter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameCenter.swift; sourceTree = "<group>"; };
+		AA00000427A0000100CCC78E /* LeaderboardController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LeaderboardController.swift; sourceTree = "<group>"; };
+		AA00000527A0000100CCC78E /* MiniSpaceJourney WatchKit Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "MiniSpaceJourney WatchKit Extension.entitlements"; sourceTree = "<group>"; };
 		8C113881237235AB00BE5C4B /* Starfield.sks */ = {isa = PBXFileReference; lastKnownFileType = file.sks; name = Starfield.sks; path = Assets/Starfield.sks; sourceTree = SOURCE_ROOT; };
 		8C318896234BBE5100CCC78E /* MiniSpaceJourney.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MiniSpaceJourney.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8C31889A234BBE5100CCC78E /* MiniSpaceJourney WatchKit App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MiniSpaceJourney WatchKit App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -129,6 +134,7 @@
 				8C3188D4234BC3F200CCC78E /* Controller */,
 				8C3188C7234BC13000CCC78E /* GameScene.swift */,
 				8C3188B0234BBE5200CCC78E /* ExtensionDelegate.swift */,
+				AA00000527A0000100CCC78E /* MiniSpaceJourney WatchKit Extension.entitlements */,
 				8C113881237235AB00BE5C4B /* Starfield.sks */,
 				8C3188B2234BBE5200CCC78E /* Assets.xcassets */,
 				8C3188B4234BBE5200CCC78E /* Info.plist */,
@@ -142,6 +148,7 @@
 				8C3188D5234BC3F200CCC78E /* SettingsMenuController.swift */,
 				8C3188D6234BC3F200CCC78E /* MainMenuController.swift */,
 				8C3188D7234BC3F200CCC78E /* GameScreenController.swift */,
+				AA00000427A0000100CCC78E /* LeaderboardController.swift */,
 			);
 			path = Controller;
 			sourceTree = "<group>";
@@ -150,6 +157,7 @@
 			isa = PBXGroup;
 			children = (
 				8C3188DC234BC40100CCC78E /* Database.swift */,
+				AA00000227A0000100CCC78E /* GameCenter.swift */,
 			);
 			path = Helper;
 			sourceTree = "<group>";
@@ -284,6 +292,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				8C3188DD234BC40100CCC78E /* Database.swift in Sources */,
+				AA00000127A0000100CCC78E /* GameCenter.swift in Sources */,
+				AA00000327A0000100CCC78E /* LeaderboardController.swift in Sources */,
 				8C3188C9234BC13000CCC78E /* GameScene.swift in Sources */,
 				8C3188D9234BC3F200CCC78E /* MainMenuController.swift in Sources */,
 				8C3188DA234BC3F200CCC78E /* GameScreenController.swift in Sources */,
@@ -440,6 +450,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_COMPLICATION_NAME = Complication;
+				CODE_SIGN_ENTITLEMENTS = "MiniSpaceJourney WatchKit Extension/MiniSpaceJourney WatchKit Extension.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
@@ -466,6 +477,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_COMPLICATION_NAME = Complication;
+				CODE_SIGN_ENTITLEMENTS = "MiniSpaceJourney WatchKit Extension/MiniSpaceJourney WatchKit Extension.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;

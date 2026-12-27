@@ -32,7 +32,9 @@ class GameScreenController: WKInterfaceController, WKCrownDelegate {
             case .bomb: haptic = .notification
             case .wave: haptic = .start
             case .bossDown: haptic = .success
-            case .gameOver: haptic = .failure
+            case .gameOver(let score):
+                haptic = .failure
+                GameCenter.submit(score)
             }
             if let haptic = haptic { WKInterfaceDevice.current().play(haptic) }
         }

@@ -56,6 +56,49 @@
             </objects>
             <point key="canvasLocation" x="133" y="-195"/>
         </scene>
+        <!--Leaderboard-->
+        <scene sceneID="LbC-Sc-001">
+            <objects>
+                <controller identifier="Leaderboard" title="Top" backgroundImage="space" id="LbC-Vc-001" customClass="LeaderboardController" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target">
+                    <items>
+                        <button width="1" alignment="left" title="Everyone" id="LbC-Bt-001">
+                            <connections>
+                                <action selector="toggleScope" destination="LbC-Vc-001" id="LbC-Ac-001"/>
+                            </connections>
+                        </button>
+                        <label width="1" alignment="left" text="Loading..." textAlignment="center" numberOfLines="0" id="LbC-St-001">
+                            <fontDescription key="font" style="UICTFontTextStyleFootnote"/>
+                        </label>
+                        <table alignment="left" id="LbC-Tb-001">
+                            <items>
+                                <tableRow identifier="ScoreRow" selectable="NO" id="LbC-Rw-001" customClass="ScoreRow" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target">
+                                    <group key="rootItem" width="1" alignment="left" id="LbC-Gr-001">
+                                        <items>
+                                            <label width="0.66" alignment="left" verticalAlignment="center" text="1. Player" minimumScaleFactor="0.69999999999999996" id="LbC-Nm-001">
+                                                <fontDescription key="font" style="UICTFontTextStyleFootnote"/>
+                                            </label>
+                                            <label alignment="right" verticalAlignment="center" text="0" id="LbC-Pt-001">
+                                                <fontDescription key="font" style="UICTFontTextStyleFootnote"/>
+                                            </label>
+                                        </items>
+                                    </group>
+                                    <connections>
+                                        <outlet property="nameLabel" destination="LbC-Nm-001" id="LbC-O1-001"/>
+                                        <outlet property="scoreLabel" destination="LbC-Pt-001" id="LbC-O2-001"/>
+                                    </connections>
+                                </tableRow>
+                            </items>
+                        </table>
+                    </items>
+                    <connections>
+                        <outlet property="scopeButton" destination="LbC-Bt-001" id="LbC-O3-001"/>
+                        <outlet property="statusLabel" destination="LbC-St-001" id="LbC-O4-001"/>
+                        <outlet property="table" destination="LbC-Tb-001" id="LbC-O5-001"/>
+                    </connections>
+                </controller>
+            </objects>
+            <point key="canvasLocation" x="133" y="-420"/>
+        </scene>
         <!--GameScene-->
         <scene sceneID="aou-V4-d1y">
             <objects>
