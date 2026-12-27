@@ -44,14 +44,22 @@
         <!--Settings-->
         <scene sceneID="5FS-e5-3MO">
             <objects>
-                <controller identifier="SettingsMenu" title="Settings" id="mZe-Cs-aIe" customClass="SettingsMenuController" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target">
+                <controller identifier="SettingsMenu" title="Settings" backgroundImage="space" id="mZe-Cs-aIe" customClass="SettingsMenuController" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target">
                     <items>
-                        <picker height="100" alignment="left" id="7bu-sK-xkA">
+                        <label width="1" alignment="left" text="Crown sensitivity" textAlignment="center" id="StG-Lb-001"/>
+                        <label width="1" alignment="left" text="1.0x" textAlignment="center" id="StG-Vl-001">
+                            <fontDescription key="font" style="UICTFontTextStyleTitle2"/>
+                        </label>
+                        <slider width="1" alignment="left" value="1" minimum="0.5" maximum="2" steps="6" id="StG-Sl-001">
                             <connections>
-                                <action selector="pickedSelectedItem:" destination="mZe-Cs-aIe" id="9tz-cF-Wfn"/>
+                                <action selector="sensitivityChanged:" destination="mZe-Cs-aIe" id="StG-Ac-001"/>
                             </connections>
-                        </picker>
+                        </slider>
                     </items>
+                    <connections>
+                        <outlet property="valueLabel" destination="StG-Vl-001" id="StG-O1-001"/>
+                        <outlet property="slider" destination="StG-Sl-001" id="StG-O2-001"/>
+                    </connections>
                 </controller>
             </objects>
             <point key="canvasLocation" x="133" y="-195"/>

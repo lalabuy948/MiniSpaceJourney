@@ -15,11 +15,13 @@ class GameScreenController: WKInterfaceController, WKCrownDelegate {
     @IBOutlet var skInterface: WKInterfaceSKScene!
 
     var gameScene: GameScene!
+    private var crownSensitivity = 1.0
 
     override func awake(withContext context: Any?) {
         super.awake(withContext: context)
 
         crownSequencer.delegate = self
+        crownSensitivity = SettingsMenuController.crownSensitivity
 
         let scene = GameScene(size: WKInterfaceDevice.current().screenBounds.size)
         scene.scaleMode = .aspectFill
@@ -48,7 +50,7 @@ class GameScreenController: WKInterfaceController, WKCrownDelegate {
     }
 
     func crownDidRotate(_ crownSequencer: WKCrownSequencer?, rotationalDelta: Double) {
-        gameScene.steer(by: CGFloat(rotationalDelta))
+        gameScene.steer(by: CGFloat(rotationalDelta * crownSensitivity))
     }
 
     @IBAction func tapped(_ sender: Any) {
