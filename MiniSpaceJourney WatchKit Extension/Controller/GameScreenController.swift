@@ -23,7 +23,8 @@ class GameScreenController: WKInterfaceController, WKCrownDelegate {
         crownSequencer.delegate = self
         crownSensitivity = SettingsMenuController.crownSensitivity
 
-        let scene = GameScene(size: WKInterfaceDevice.current().screenBounds.size)
+        let skin = Skins.selected
+        let scene = GameScene(size: WKInterfaceDevice.current().screenBounds.size, shipImage: skin.image)
         scene.scaleMode = .aspectFill
         let isSoundOn = SettingsMenuController.isSoundOn
         scene.onEvent = { [unowned scene] event in

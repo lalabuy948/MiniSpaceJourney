@@ -126,7 +126,10 @@ final class GameScene: SKScene {
     }
     private var multiplier: Int { min(5, 1 + combo / 6) }
 
-    override init(size: CGSize) {
+    private let shipImage: String
+
+    init(size: CGSize, shipImage: String = "shuttle") {
+        self.shipImage = shipImage
         super.init(size: size)
         anchorPoint = CGPoint(x: 0.5, y: 0.5)
         backgroundColor = .black
@@ -189,14 +192,14 @@ final class GameScene: SKScene {
             stars.append((star, 16 * depth * u))
         }
 
-        ["shuttle", "alien", "alien2", "alien3", "torpedo", "gameOver"].forEach { textures[$0] = SKTexture(imageNamed: $0) }
+        [shipImage, "alien", "alien2", "alien3", "torpedo", "gameOver"].forEach { textures[$0] = SKTexture(imageNamed: $0) }
         SKTexture.preload(Array(textures.values) + [sparkTexture]) {}
 
         addChild(world)
         hud.zPosition = 100
         addChild(hud)
 
-        ship = sprite("shuttle", width: 30 * u)
+        ship = sprite(shipImage, width: 30 * u)
         ship.zPosition = 5
         world.addChild(ship)
 
@@ -704,7 +707,7 @@ final class GameScene: SKScene {
             text.verticalAlignmentMode = .center
             capsule.addChild(text)
         } else {
-            capsule.addChild(sprite("shuttle", width: 11 * u))
+            capsule.addChild(sprite(shipImage, width: 11 * u))
         }
         capsule.run(.repeatForever(.sequence([.scale(to: 1.2, duration: 0.35), .scale(to: 1, duration: 0.35)])))
         world.addChild(capsule)
@@ -851,7 +854,7 @@ final class GameScene: SKScene {
         statusRow.removeAllChildren()
         var x: CGFloat = 0
         for _ in 0..<lives {
-            let icon = sprite("shuttle", width: 10 * u)
+            let icon = sprite(shipImage, width: 10 * u)
             icon.position = CGPoint(x: x, y: 0)
             statusRow.addChild(icon)
             x += 12 * u

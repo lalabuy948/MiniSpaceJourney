@@ -13,6 +13,7 @@ class ExtensionDelegate: NSObject, WKExtensionDelegate {
 
     func applicationDidFinishLaunching() {
         GameCenter.authenticate()
+        Store.start()
         // ambient audio mixes with the music of the user
         try? AVAudioSession.sharedInstance().setCategory(.ambient)
     }
