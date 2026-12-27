@@ -76,6 +76,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		AC000005B7A0000100CCC78E /* Skins.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Skins.storekit; sourceTree = "<group>"; };
 		AC000004B7A0000100CCC78E /* ShopController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ShopController.swift; sourceTree = "<group>"; };
 		AC000001B7A0000100CCC78E /* Store.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		AB00000227A0000100CCC78E /* kill.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = kill.wav; sourceTree = "<group>"; };
@@ -134,6 +135,7 @@
 			isa = PBXGroup;
 			children = (
 				8C31889E234BBE5100CCC78E /* MiniSpaceJourney WatchKit App */,
+				AC000005B7A0000100CCC78E /* Skins.storekit */,
 				8C3188AD234BBE5200CCC78E /* MiniSpaceJourney WatchKit Extension */,
 				8C318897234BBE5100CCC78E /* Products */,
 			);
