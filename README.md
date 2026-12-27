@@ -9,21 +9,56 @@
 </p>
 
 <p align="center">
-  Kind of Space Invaders game written in <code>swift 5</code> using <code>spriteKit</code> for watchOS 5+.
+  Arcade space shooter for Apple Watch, steered with the Digital Crown.<br>
+  Written in <code>swift 5</code> using <code>spriteKit</code> for watchOS 9+.
 </p>
 
 <br><br>
 
-![preview](/github/1.0.0/preview.png)
+![preview](/github/2.0.0/preview.png)
 
 <hr>
 <br>
 
 <p align="center">
-  <a target="_blank" rel="noopener noreferrer" href="/github/0.0.1/record-0.0.1.gif">
-    <img src="/github/0.0.1/record-0.0.1.gif" alt="Record-0.0.1" style="width:100%;">
-  </a>
+  <img src="/github/2.0.0/record-2.0.0.gif" alt="Gameplay" width="205">
+  <img src="/Assets/AppStore/Screenshots/410x502/02-boss.png" alt="Boss fight" width="205">
+  <img src="/Assets/AppStore/Screenshots/410x502/03-power-ups.png" alt="Power-ups" width="205">
+  <img src="/Assets/AppStore/Screenshots/410x502/06-game-over.png" alt="Game over" width="205">
 </p>
+
+## Features
+
+- Waves that get faster, with a boss every 5th wave
+- Three enemies: homing asteroids, weaving saucers that shoot back, armoured satellites
+- Power-ups: double and triple shot, rapid fire, shield, bombs, extra lives
+- Three lives and a combo multiplier up to x5
+- Game Center leaderboard for everyone or friends only
+- Settings for Digital Crown sensitivity and sound
+- Haptics, sound effects and a pause when you lower your wrist
+
+## How to play
+
+- Turn the Digital Crown to fly. The ship fires on its own.
+- Tap to detonate a bomb. It clears the screen and hurts the boss.
+- Chain kills to raise the score multiplier (up to x5).
+- Catch capsules: `W` weapon upgrade, `R` rapid fire, `S` shield, `B` bomb, ship icon extra life.
+- A boss arrives every 5th wave.
+
+## Game Center
+
+The leaderboard needs a one-time setup in App Store Connect:
+
+1. Enable Game Center for the app.
+2. Add a classic leaderboard with the ID `si.popov.daniil.MiniSpaceJourney.highscore` (integer, high to low, best score).
+
+The ID lives in `Helper/GameCenter.swift`.
+
+## Promo assets
+
+- `Assets/AppStore/metadata.md`: App Store name, subtitle, description, keywords and release notes
+- `Assets/AppStore/Screenshots/`: screenshot sets for each Apple Watch display size
+- `Assets/Promo/promo.html`: source of the cover and promo cards. Open it in a browser, add `?card=1` to `?card=6` for the cards, and take a 1500x800 (cover) or 1080x1350 (card) screenshot to re-render
 
 Tech used: 
 - https://www.midjourney.com
