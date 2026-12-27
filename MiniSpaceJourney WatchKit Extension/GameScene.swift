@@ -11,6 +11,7 @@ import SpriteKit
 enum GameEvent {
     case kill, hit, powerUp, bomb, wave, bossDown
     case gameOver(score: Int)
+    case share(score: Int, wave: Int)
 }
 
 final class GameScene: SKScene {
@@ -59,6 +60,7 @@ final class GameScene: SKScene {
     }
 
     private static let waveLength: CGFloat = 18
+    private static let shareZone: CGFloat = 0.8
     private static let bossEvery = 5
     private static let maxLives = 3
     private static let maxBombs = 3
@@ -155,7 +157,7 @@ final class GameScene: SKScene {
         restart()
     }
 
-    func tap() {
+    func tap(at unitPoint: CGPoint = CGPoint(x: 0.5, y: 0.5)) {
         switch state {
         case .playing:
             detonateBomb()
@@ -164,7 +166,12 @@ final class GameScene: SKScene {
             overlay = nil
             state = .playing
         case .over:
-            if overTime > 0.8 { restart() }
+            guard overTime > 0.8 else { return }
+            if unitPoint.y > GameScene.shareZone {
+                onEvent?(.share(score: score, wave: wave))
+            } else {
+                restart()
+            }
         }
     }
 
@@ -678,6 +685,12 @@ final class GameScene: SKScene {
 
         let bestLine = score > best && score > 0 ? "NEW BEST!" : "BEST \(max(best, score))"
         showOverlay(title: nil, lines: ["SCORE \(score)", bestLine], hint: "TAP TO RETRY")
+        let button = SKSpriteNode(color: GameScene.cyan.withAlphaComponent(0.25), size: CGSize(width: 76 * u, height: 18 * u))
+        button.position = CGPoint(x: 0, y: -halfH * GameScene.shareZone)
+        let caption = label("SHARE", size: 11, color: .white)
+        caption.verticalAlignmentMode = .center
+        button.addChild(caption)
+        overlay?.addChild(button)
         onEvent?(.gameOver(score: score))
     }
 
@@ -844,7 +857,7 @@ final class GameScene: SKScene {
         }
 
         let prompt = label(hint, size: 10, color: GameScene.cyan)
-        prompt.position = CGPoint(x: 0, y: (title == nil ? -76 : -14) * u)
+        prompt.position = CGPoint(x: 0, y: (title == nil ? -71 : -14) * u)
         prompt.run(.repeatForever(.sequence([.fadeAlpha(to: 0.3, duration: 0.5), .fadeAlpha(to: 1, duration: 0.5)])))
         node.addChild(prompt)
 

@@ -5,6 +5,10 @@ enum GameCenter {
     // this id must match the leaderboard id in App Store Connect
     static let leaderboardID = "si.popov.daniil.MiniSpaceJourney.highscore"
 
+    static var nickname: String {
+        GKLocalPlayer.local.isAuthenticated ? GKLocalPlayer.local.displayName : "Pilot"
+    }
+
     static func authenticate() {
         GKLocalPlayer.local.authenticateHandler = { _ in
             submit(UserDefaults.standard.integer(forKey: GameScene.highScoreKey))

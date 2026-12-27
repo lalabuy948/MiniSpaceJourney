@@ -174,6 +174,13 @@
             </objects>
             <point key="canvasLocation" x="-258" y="-420"/>
         </scene>
+        <!--Share-->
+        <scene sceneID="ShC-Sc-001">
+            <objects>
+                <hostingController identifier="ShareCard" id="ShC-Vc-001" customClass="ShareCardController" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target"/>
+            </objects>
+            <point key="canvasLocation" x="430" y="218"/>
+        </scene>
         <!--GameScene-->
         <scene sceneID="aou-V4-d1y">
             <objects>

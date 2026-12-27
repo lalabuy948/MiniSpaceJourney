@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		AC000004A7A0000100CCC78E /* ShopController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC000004B7A0000100CCC78E /* ShopController.swift */; };
+		AC000003A7A0000100CCC78E /* ShareCardController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC000003B7A0000100CCC78E /* ShareCardController.swift */; };
+		AC000002A7A0000100CCC78E /* ShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC000002B7A0000100CCC78E /* ShareCard.swift */; };
 		AC000001A7A0000100CCC78E /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC000001B7A0000100CCC78E /* Store.swift */; };
 		AB00000127A0000100CCC78E /* kill.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB00000227A0000100CCC78E /* kill.wav */; };
 		AB00001127A0000100CCC78E /* hit.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB00001227A0000100CCC78E /* hit.wav */; };
@@ -78,6 +80,8 @@
 /* Begin PBXFileReference section */
 		AC000005B7A0000100CCC78E /* Skins.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Skins.storekit; sourceTree = "<group>"; };
 		AC000004B7A0000100CCC78E /* ShopController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ShopController.swift; sourceTree = "<group>"; };
+		AC000003B7A0000100CCC78E /* ShareCardController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ShareCardController.swift; sourceTree = "<group>"; };
+		AC000002B7A0000100CCC78E /* ShareCard.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ShareCard.swift; sourceTree = "<group>"; };
 		AC000001B7A0000100CCC78E /* Store.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		AB00000227A0000100CCC78E /* kill.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = kill.wav; sourceTree = "<group>"; };
 		AB00001227A0000100CCC78E /* hit.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hit.wav; sourceTree = "<group>"; };
@@ -185,6 +189,7 @@
 				8C3188D7234BC3F200CCC78E /* GameScreenController.swift */,
 				AA00000427A0000100CCC78E /* LeaderboardController.swift */,
 				AC000004B7A0000100CCC78E /* ShopController.swift */,
+				AC000003B7A0000100CCC78E /* ShareCardController.swift */,
 			);
 			path = Controller;
 			sourceTree = "<group>";
@@ -194,6 +199,7 @@
 			children = (
 				8C3188DC234BC40100CCC78E /* Database.swift */,
 				AA00000227A0000100CCC78E /* GameCenter.swift */,
+				AC000002B7A0000100CCC78E /* ShareCard.swift */,
 				AC000001B7A0000100CCC78E /* Store.swift */,
 			);
 			path = Helper;
@@ -338,6 +344,8 @@
 				8C3188DD234BC40100CCC78E /* Database.swift in Sources */,
 				AA00000127A0000100CCC78E /* GameCenter.swift in Sources */,
 				AC000004A7A0000100CCC78E /* ShopController.swift in Sources */,
+				AC000003A7A0000100CCC78E /* ShareCardController.swift in Sources */,
+				AC000002A7A0000100CCC78E /* ShareCard.swift in Sources */,
 				AC000001A7A0000100CCC78E /* Store.swift in Sources */,
 				AA00000327A0000100CCC78E /* LeaderboardController.swift in Sources */,
 				8C3188C9234BC13000CCC78E /* GameScene.swift in Sources */,

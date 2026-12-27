@@ -28,7 +28,12 @@ class GameScreenController: WKInterfaceController, WKCrownDelegate {
                               flameColor: UIColor(red: skin.flame.red, green: skin.flame.green, blue: skin.flame.blue, alpha: 1))
         scene.scaleMode = .aspectFill
         let isSoundOn = SettingsMenuController.isSoundOn
-        scene.onEvent = { [unowned scene] event in
+        scene.onEvent = { [unowned scene, unowned self] event in
+            if case .share(let score, let wave) = event {
+                let result = GameResult(score: score, wave: wave, pilot: GameCenter.nickname, shipImage: skin.image)
+                self.presentController(withName: "ShareCard", context: result)
+                return
+            }
             let haptic: WKHapticType?
             let sound: String
             switch event {
@@ -41,6 +46,8 @@ class GameScreenController: WKInterfaceController, WKCrownDelegate {
             case .gameOver(let score):
                 (haptic, sound) = (.failure, "gameover")
                 GameCenter.submit(score)
+            case .share:
+                return
             }
             if let haptic = haptic { WKInterfaceDevice.current().play(haptic) }
             if isSoundOn {
@@ -61,7 +68,10 @@ class GameScreenController: WKInterfaceController, WKCrownDelegate {
     }
 
     @IBAction func tapped(_ sender: Any) {
-        gameScene.tap()
+        guard let tap = sender as? WKTapGestureRecognizer else { return }
+        let point = tap.locationInObject()
+        let bounds = tap.objectBounds()
+        gameScene.tap(at: CGPoint(x: point.x / bounds.width, y: point.y / bounds.height))
     }
 
     @IBAction func swipedRight(_ sender: Any) {
