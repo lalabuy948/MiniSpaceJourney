@@ -11,7 +11,7 @@
             <objects>
                 <controller identifier="MainMenu" title="Menu" backgroundImage="space" fullScreen="YES" id="kfn-Bo-AGf" customClass="MainMenuController" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target">
                     <items>
-                        <label width="1" height="80" alignment="left" text="Mini Space Journey" textAlignment="center" numberOfLines="2" id="YYM-0V-GaN">
+                        <label width="1" height="56" alignment="left" text="Mini Space Journey" textAlignment="center" numberOfLines="2" id="YYM-0V-GaN">
                             <fontDescription key="font" style="UICTFontTextStyleTitle3"/>
                         </label>
                         <label height="30" alignment="left" text="Highest score: 0" id="4gk-lV-rf4"/>
@@ -22,18 +22,32 @@
                                 <segue destination="AgC-eL-Hgc" kind="push" id="Vy2-YZ-CVT"/>
                             </connections>
                         </button>
-                        <button width="1" alignment="left" hidden="YES" title="Settings" id="UAF-QU-lXC">
-                            <fontDescription key="font" type="system" pointSize="20"/>
-                            <connections>
-                                <segue destination="mZe-Cs-aIe" kind="push" id="yse-sB-mfv"/>
-                            </connections>
-                        </button>
+                        <group width="1" alignment="left" id="MnG-Gr-001">
+                            <items>
+                                <button width="0.33300000000000002" alignment="left" title="🏆" id="LbM-Bt-001">
+                                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <fontDescription key="font" type="system" pointSize="20"/>
+                                    <connections>
+                                        <segue destination="LbC-Vc-001" kind="push" id="LbM-Sg-001"/>
+                                    </connections>
+                                </button>
+                                <button width="0.33300000000000002" alignment="left" title="⚙️" id="UAF-QU-lXC">
+                                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <fontDescription key="font" type="system" pointSize="20"/>
+                                    <connections>
+                                        <segue destination="mZe-Cs-aIe" kind="push" id="yse-sB-mfv"/>
+                                    </connections>
+                                </button>
+                                <button width="0.33300000000000002" alignment="left" title="🛍️" id="ShM-Bt-001">
+                                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <fontDescription key="font" type="system" pointSize="20"/>
+                                    <connections>
+                                        <segue destination="ShP-Vc-001" kind="push" id="ShM-Sg-001"/>
+                                    </connections>
+                                </button>
+                            </items>
+                        </group>
                     </items>
-                    <variation key="default">
-                        <mask key="items">
-                            <exclude reference="UAF-QU-lXC"/>
-                        </mask>
-                    </variation>
                     <connections>
                         <outlet property="highestScoreLabel" destination="4gk-lV-rf4" id="cye-eF-ben"/>
                     </connections>
@@ -44,17 +58,128 @@
         <!--Settings-->
         <scene sceneID="5FS-e5-3MO">
             <objects>
-                <controller identifier="SettingsMenu" title="Settings" id="mZe-Cs-aIe" customClass="SettingsMenuController" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target">
+                <controller identifier="SettingsMenu" title="Settings" backgroundImage="space" id="mZe-Cs-aIe" customClass="SettingsMenuController" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target">
                     <items>
-                        <picker height="100" alignment="left" id="7bu-sK-xkA">
+                        <label width="1" alignment="left" text="Crown sensitivity" textAlignment="center" id="StG-Lb-001"/>
+                        <label width="1" alignment="left" text="1.0x" textAlignment="center" id="StG-Vl-001">
+                            <fontDescription key="font" style="UICTFontTextStyleTitle2"/>
+                        </label>
+                        <slider width="1" alignment="left" value="1" minimum="0.5" maximum="2" steps="6" id="StG-Sl-001">
                             <connections>
-                                <action selector="pickedSelectedItem:" destination="mZe-Cs-aIe" id="9tz-cF-Wfn"/>
+                                <action selector="sensitivityChanged:" destination="mZe-Cs-aIe" id="StG-Ac-001"/>
                             </connections>
-                        </picker>
+                        </slider>
+                        <switch width="1" alignment="left" value="YES" title="Sound" id="StG-Sw-001">
+                            <connections>
+                                <action selector="soundChanged:" destination="mZe-Cs-aIe" id="StG-Ac-002"/>
+                            </connections>
+                        </switch>
                     </items>
+                    <connections>
+                        <outlet property="valueLabel" destination="StG-Vl-001" id="StG-O1-001"/>
+                        <outlet property="slider" destination="StG-Sl-001" id="StG-O2-001"/>
+                        <outlet property="soundSwitch" destination="StG-Sw-001" id="StG-O3-001"/>
+                    </connections>
                 </controller>
             </objects>
             <point key="canvasLocation" x="133" y="-195"/>
+        </scene>
+        <!--Leaderboard-->
+        <scene sceneID="LbC-Sc-001">
+            <objects>
+                <controller identifier="Leaderboard" title="Top" backgroundImage="space" id="LbC-Vc-001" customClass="LeaderboardController" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target">
+                    <items>
+                        <button width="1" alignment="left" title="Everyone" id="LbC-Bt-001">
+                            <connections>
+                                <action selector="toggleScope" destination="LbC-Vc-001" id="LbC-Ac-001"/>
+                            </connections>
+                        </button>
+                        <label width="1" alignment="left" text="Loading..." textAlignment="center" numberOfLines="0" id="LbC-St-001">
+                            <fontDescription key="font" style="UICTFontTextStyleFootnote"/>
+                        </label>
+                        <table alignment="left" id="LbC-Tb-001">
+                            <items>
+                                <tableRow identifier="ScoreRow" selectable="NO" id="LbC-Rw-001" customClass="ScoreRow" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target">
+                                    <group key="rootItem" width="1" alignment="left" id="LbC-Gr-001">
+                                        <items>
+                                            <label width="0.66" alignment="left" verticalAlignment="center" text="1. Player" minimumScaleFactor="0.69999999999999996" id="LbC-Nm-001">
+                                                <fontDescription key="font" style="UICTFontTextStyleFootnote"/>
+                                            </label>
+                                            <label alignment="right" verticalAlignment="center" text="0" id="LbC-Pt-001">
+                                                <fontDescription key="font" style="UICTFontTextStyleFootnote"/>
+                                            </label>
+                                        </items>
+                                    </group>
+                                    <connections>
+                                        <outlet property="nameLabel" destination="LbC-Nm-001" id="LbC-O1-001"/>
+                                        <outlet property="scoreLabel" destination="LbC-Pt-001" id="LbC-O2-001"/>
+                                    </connections>
+                                </tableRow>
+                            </items>
+                        </table>
+                    </items>
+                    <connections>
+                        <outlet property="scopeButton" destination="LbC-Bt-001" id="LbC-O3-001"/>
+                        <outlet property="statusLabel" destination="LbC-St-001" id="LbC-O4-001"/>
+                        <outlet property="table" destination="LbC-Tb-001" id="LbC-O5-001"/>
+                    </connections>
+                </controller>
+            </objects>
+            <point key="canvasLocation" x="133" y="-420"/>
+        </scene>
+        <!--Shop-->
+        <scene sceneID="ShP-Sc-001">
+            <objects>
+                <controller identifier="Shop" title="Hangar" backgroundImage="space" id="ShP-Vc-001" customClass="ShopController" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target">
+                    <items>
+                        <table alignment="left" id="ShP-Tb-001">
+                            <items>
+                                <tableRow identifier="SkinRow" id="ShP-Rw-001" customClass="SkinRow" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target">
+                                    <group key="rootItem" width="1" alignment="left" id="ShP-Gr-001">
+                                        <items>
+                                            <imageView width="40" height="40" alignment="left" verticalAlignment="center" image="shuttle" contentMode="scaleAspectFit" id="ShP-Im-001"/>
+                                            <group alignment="left" verticalAlignment="center" layout="vertical" spacing="0.0" id="ShP-Gr-002">
+                                                <items>
+                                                    <label alignment="left" text="Classic" id="ShP-Nm-001"/>
+                                                    <label alignment="left" text="Equipped" id="ShP-St-001">
+                                                        <fontDescription key="font" style="UICTFontTextStyleFootnote"/>
+                                                    </label>
+                                                </items>
+                                            </group>
+                                        </items>
+                                    </group>
+                                    <connections>
+                                        <outlet property="image" destination="ShP-Im-001" id="ShP-O1-001"/>
+                                        <outlet property="nameLabel" destination="ShP-Nm-001" id="ShP-O2-001"/>
+                                        <outlet property="statusLabel" destination="ShP-St-001" id="ShP-O3-001"/>
+                                    </connections>
+                                </tableRow>
+                            </items>
+                        </table>
+                        <label width="1" alignment="left" textAlignment="center" numberOfLines="0" id="ShP-Ms-001">
+                            <fontDescription key="font" style="UICTFontTextStyleFootnote"/>
+                        </label>
+                        <button width="1" alignment="left" title="Restore purchases" id="ShP-Bt-001">
+                            <fontDescription key="font" type="system" pointSize="14"/>
+                            <connections>
+                                <action selector="restore" destination="ShP-Vc-001" id="ShP-Ac-001"/>
+                            </connections>
+                        </button>
+                    </items>
+                    <connections>
+                        <outlet property="table" destination="ShP-Tb-001" id="ShP-O4-001"/>
+                        <outlet property="messageLabel" destination="ShP-Ms-001" id="ShP-O5-001"/>
+                    </connections>
+                </controller>
+            </objects>
+            <point key="canvasLocation" x="-258" y="-420"/>
+        </scene>
+        <!--Share-->
+        <scene sceneID="ShC-Sc-001">
+            <objects>
+                <hostingController identifier="ShareCard" id="ShC-Vc-001" customClass="ShareCardController" customModule="MiniSpaceJourney_WatchKit_App" customModuleProvider="target"/>
+            </objects>
+            <point key="canvasLocation" x="430" y="218"/>
         </scene>
         <!--GameScene-->
         <scene sceneID="aou-V4-d1y">
@@ -68,6 +193,11 @@
                                         <action selector="swipedRight:" destination="AgC-eL-Hgc" id="l0D-zs-zTH"/>
                                     </connections>
                                 </swipeGestureRecognizer>
+                                <tapGestureRecognizer id="TpG-Rc-001">
+                                    <connections>
+                                        <action selector="tapped:" destination="AgC-eL-Hgc" id="TpG-Ac-001"/>
+                                    </connections>
+                                </tapGestureRecognizer>
                             </gestureRecognizers>
                         </spriteKitScene>
                     </items>
@@ -80,6 +210,7 @@
         </scene>
     </scenes>
     <resources>
+        <image name="shuttle" width="138" height="139"/>
         <image name="space" width="341" height="341"/>
     </resources>
 </document>

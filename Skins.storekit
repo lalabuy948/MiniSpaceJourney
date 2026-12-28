@@ -1,0 +1,192 @@
+{
+  "identifier": "5A1C0DE5",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6000000001",
+      "localizations": [
+        {
+          "description": "The Comet ship skin",
+          "displayName": "Comet skin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "si.popov.daniil.MiniSpaceJourney.skin.comet",
+      "referenceName": "Comet skin",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6000000002",
+      "localizations": [
+        {
+          "description": "The Nebula ship skin",
+          "displayName": "Nebula skin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "si.popov.daniil.MiniSpaceJourney.skin.nebula",
+      "referenceName": "Nebula skin",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6000000003",
+      "localizations": [
+        {
+          "description": "The Solar ship skin",
+          "displayName": "Solar skin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "si.popov.daniil.MiniSpaceJourney.skin.solar",
+      "referenceName": "Solar skin",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6000000004",
+      "localizations": [
+        {
+          "description": "The Falcon ship skin",
+          "displayName": "Falcon skin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "si.popov.daniil.MiniSpaceJourney.skin.falcon",
+      "referenceName": "Falcon skin",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6000000005",
+      "localizations": [
+        {
+          "description": "The Falcon Azure ship skin",
+          "displayName": "Falcon Azure skin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "si.popov.daniil.MiniSpaceJourney.skin.falconazure",
+      "referenceName": "Falcon Azure skin",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6000000006",
+      "localizations": [
+        {
+          "description": "The Falcon Viper ship skin",
+          "displayName": "Falcon Viper skin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "si.popov.daniil.MiniSpaceJourney.skin.falconviper",
+      "referenceName": "Falcon Viper skin",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6000000007",
+      "localizations": [
+        {
+          "description": "The Titan ship skin",
+          "displayName": "Titan skin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "si.popov.daniil.MiniSpaceJourney.skin.titan",
+      "referenceName": "Titan skin",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6000000008",
+      "localizations": [
+        {
+          "description": "The Titan Crimson ship skin",
+          "displayName": "Titan Crimson skin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "si.popov.daniil.MiniSpaceJourney.skin.titancrimson",
+      "referenceName": "Titan Crimson skin",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6000000009",
+      "localizations": [
+        {
+          "description": "The Titan Arctic ship skin",
+          "displayName": "Titan Arctic skin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "si.popov.daniil.MiniSpaceJourney.skin.titanarctic",
+      "referenceName": "Titan Arctic skin",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "3.99",
+      "familyShareable": false,
+      "internalID": "6000000010",
+      "localizations": [
+        {
+          "description": "The Void ship skin",
+          "displayName": "Void skin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "si.popov.daniil.MiniSpaceJourney.skin.void",
+      "referenceName": "Void skin",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "3.99",
+      "familyShareable": false,
+      "internalID": "6000000011",
+      "localizations": [
+        {
+          "description": "The Void Ember ship skin",
+          "displayName": "Void Ember skin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "si.popov.daniil.MiniSpaceJourney.skin.voidember",
+      "referenceName": "Void Ember skin",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "3.99",
+      "familyShareable": false,
+      "internalID": "6000000012",
+      "localizations": [
+        {
+          "description": "The Void Aurora ship skin",
+          "displayName": "Void Aurora skin",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "si.popov.daniil.MiniSpaceJourney.skin.voidaurora",
+      "referenceName": "Void Aurora skin",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {},
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

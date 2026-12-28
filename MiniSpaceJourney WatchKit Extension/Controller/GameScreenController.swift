@@ -13,64 +13,88 @@ import Foundation
 class GameScreenController: WKInterfaceController, WKCrownDelegate {
 
     @IBOutlet var skInterface: WKInterfaceSKScene!
-    
-    public var crownSensivity:Double = 25.0
-    
-    var gameScene:GameScene!
-    
+
+    var gameScene: GameScene!
+    private var crownSensitivity = 1.0
+
     override func awake(withContext context: Any?) {
         super.awake(withContext: context)
-        
-        // start listening to crown
-        crownSequencer.delegate = self
-        crownSequencer.focus()
-        
-        // Load the SKScene from 'GameScene.sks'
-        if let scene = GameScene(fileNamed: "GameScene") {
-            
-            gameScene = scene
-            
-            // Set the scale mode to scale to fit the window
-            scene.scaleMode = .aspectFill
-            
-            // Present the scene
-            self.skInterface.presentScene(scene)
-            
-            // Use a value that will maintain a consistent frame rate
-            self.skInterface.preferredFramesPerSecond = 30
-        }
-    }
-    
-    func crownDidRotate(_ crownSequencer: WKCrownSequencer?, rotationalDelta: Double) {
-        
-        // convert crown rotation to CGFloat
-        let step   = NSNumber.init(value: rotationalDelta * crownSensivity).floatValue
-        let cgStep = CGFloat(step)
-        
-        WKInterfaceDevice.current().play(.click)
 
-        gameScene.moveSpaceshipBy(amountX: cgStep, amountY: 0)
+        crownSequencer.delegate = self
+        crownSensitivity = SettingsMenuController.crownSensitivity
+
+        let skin = Skins.selected
+        let scene = GameScene(size: WKInterfaceDevice.current().screenBounds.size, shipImage: skin.image,
+                              flameColor: UIColor(red: skin.flame.red, green: skin.flame.green, blue: skin.flame.blue, alpha: 1))
+        scene.scaleMode = .aspectFill
+        let isSoundOn = SettingsMenuController.isSoundOn
+        scene.onEvent = { [unowned scene, unowned self] event in
+            if case .share(let score, let wave) = event {
+                let result = GameResult(score: score, wave: wave, pilot: GameCenter.nickname, shipImage: skin.image)
+                self.presentController(withName: "ShareCard", context: result)
+                return
+            }
+            let haptic: WKHapticType?
+            let sound: String
+            switch event {
+            case .kill: (haptic, sound) = (nil, "kill")
+            case .hit: (haptic, sound) = (.directionDown, "hit")
+            case .powerUp: (haptic, sound) = (.directionUp, "powerup")
+            case .bomb: (haptic, sound) = (.notification, "bomb")
+            case .wave: (haptic, sound) = (.start, "wave")
+            case .bossDown: (haptic, sound) = (.success, "boss")
+            case .gameOver(let score):
+                (haptic, sound) = (.failure, "gameover")
+                GameCenter.submit(score)
+            case .share:
+                return
+            }
+            if let haptic = haptic { WKInterfaceDevice.current().play(haptic) }
+            if isSoundOn {
+                scene.run(.playSoundFileNamed(sound + ".wav", waitForCompletion: false))
+            }
+        }
+        gameScene = scene
+
+        skInterface.presentScene(scene)
+        scene.start()
+
+        NotificationCenter.default.addObserver(self, selector: #selector(pauseGame), name: WKExtension.applicationWillResignActiveNotification, object: nil)
+        skInterface.preferredFramesPerSecond = 60
     }
-    
-    // @todo: add pause/unpause by touches
+
+    func crownDidRotate(_ crownSequencer: WKCrownSequencer?, rotationalDelta: Double) {
+        gameScene.steer(by: CGFloat(rotationalDelta * crownSensitivity))
+    }
+
+    @IBAction func tapped(_ sender: Any) {
+        guard let tap = sender as? WKTapGestureRecognizer else { return }
+        let point = tap.locationInObject()
+        let bounds = tap.objectBounds()
+        gameScene.tap(at: CGPoint(x: point.x / bounds.width, y: point.y / bounds.height))
+    }
 
     @IBAction func swipedRight(_ sender: Any) {
-        
-        WKInterfaceController.reloadRootPageControllers(
-            withNames: ["MainMenu"], contexts: [], orientation: .horizontal, pageIndex: 0
-        )
-        
-        self.pushController(withName: "MainMenu", context: nil)
+        pop()
     }
-    
+
+    @objc private func pauseGame() {
+        gameScene.pause()
+    }
+
     override func willActivate() {
-        // This method is called when watch view controller is about to be visible to user
         super.willActivate()
+        crownSequencer.focus()
     }
-    
+
+    override func didAppear() {
+        super.didAppear()
+        crownSequencer.focus()
+    }
+
     override func didDeactivate() {
-        // This method is called when watch view controller is no longer visible
         super.didDeactivate()
+        pauseGame()
     }
 
 }

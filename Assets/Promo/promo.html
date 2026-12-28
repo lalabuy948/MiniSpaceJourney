@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mini Space Journey promo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0b12; }
+  body { font-family: "JetBrains Mono", "SF Mono", Menlo, monospace; color: #fff; }
+
+  .space { background: #0b0b12 url("../Images/space.png") center / cover; position: relative; }
+  .space::after { content: ""; position: absolute; inset: 0; background: rgba(8, 8, 18, 0.45); }
+  .space > * { position: relative; z-index: 1; }
+
+  .watch { --w: 300px; width: var(--w); position: relative; }
+  .band { width: 62%; height: calc(var(--w) * 0.62); margin: 0 auto;
+          background: linear-gradient(90deg, #d9571a, #ff7a2f 30%, #ff7a2f 70%, #d9571a); }
+  .band.top { border-radius: 14% 14% 0 0 / 8% 8% 0 0; margin-bottom: calc(var(--w) * -0.1); }
+  .band.bottom { border-radius: 0 0 14% 14% / 0 0 8% 8%; margin-top: calc(var(--w) * -0.1); }
+  .case { position: relative; z-index: 2; padding: calc(var(--w) * 0.035); border-radius: calc(var(--w) * 0.24);
+          background: linear-gradient(135deg, #e9e2d6, #a59c8d 45%, #cfc7ba);
+          box-shadow: 0 calc(var(--w) * 0.08) calc(var(--w) * 0.2) rgba(0, 0, 0, 0.6); }
+  .case::before, .case::after { content: ""; position: absolute; right: calc(var(--w) * -0.045);
+          width: calc(var(--w) * 0.06); background: linear-gradient(90deg, #a59c8d, #e9e2d6); z-index: -1; }
+  .case::before { top: 24%; height: 17%; border-radius: 30%; border-right: calc(var(--w) * 0.012) solid #ff7a2f; }
+  .case::after { top: 50%; height: 22%; border-radius: 20%; }
+  .glass { background: #000; padding: calc(var(--w) * 0.055); border-radius: calc(var(--w) * 0.21); }
+  .glass img { display: block; width: 100%; aspect-ratio: 410 / 502; border-radius: calc(var(--w) * 0.14); }
+
+  /* cover, 1500 x 800 */
+  .cover { display: grid; grid-template-columns: 880px 1fr; height: 100%; }
+  .cover .space { display: grid; place-items: center; }
+  .cover .panel { background: #1f1f1f; padding: 44px 56px; position: relative; }
+  .cover h1 { font-size: 50px; font-weight: 800; letter-spacing: -1px; white-space: nowrap; }
+  .cover ul { list-style: none; margin-top: 64px; font-size: 23px; line-height: 1.75; font-weight: 600; }
+  .cover li::before { content: "• "; color: #ff7a2f; }
+  .cover .cast { position: absolute; left: 56px; right: 56px; bottom: 48px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .cover .cast img { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6)); }
+
+  /* card, 1080 x 1350 */
+  .card { height: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 96px; }
+  .card h2 { font-size: 64px; font-weight: 800; line-height: 1.15; text-align: center; letter-spacing: -1.5px; max-width: 920px; }
+  .card p { margin-top: 22px; font-size: 30px; font-weight: 500; color: #4ce6ff; text-align: center; }
+  .card .watch { --w: 520px; margin-top: 64px; }
+  .card .band { height: calc(var(--w) * 0.38); }
+</style>
+</head>
+<body>
+<script>
+  const shots = "../AppStore/Screenshots/410x502/";
+  const cards = [
+    ["Fly with the Digital Crown", "Turn to steer. The ship fires on its own.", "01-action.png"],
+    ["A boss every 5th wave", "Dodge the spread, drain the bar.", "02-boss.png"],
+    ["Shields, bombs, triple shot", "Catch the capsules before they fall away.", "03-power-ups.png"],
+    ["It only gets faster", "Rocks, saucers and armoured satellites.", "04-waves.png"],
+    ["Chain kills up to x5", "Miss one and the combo is gone.", "05-combo.png"],
+    ["Beat your friends", "Game Center leaderboards on your wrist.", "06-game-over.png"],
+  ];
+  const watch = file => `
+    <div class="watch">
+      <div class="band top"></div>
+      <div class="case"><div class="glass"><img src="${shots}${file}" alt=""></div></div>
+      <div class="band bottom"></div>
+    </div>`;
+
+  const card = Number(new URLSearchParams(location.search).get("card"));
+  if (card >= 1 && card <= cards.length) {
+    const [title, line, file] = cards[card - 1];
+    document.body.innerHTML = `<div class="card space"><h2>${title}</h2><p>${line}</p>${watch(file)}</div>`;
+  } else {
+    document.body.innerHTML = `
+      <div class="cover">
+        <div class="space">${watch("01-action.png")}</div>
+        <div class="panel">
+          <h1>Mini Space Journey</h1>
+          <ul>
+            <li>Fly with the Digital Crown</li>
+            <li>Waves, bosses and power-ups</li>
+            <li>Shields, bombs and x5 combos</li>
+            <li>Game Center leaderboards</li>
+          </ul>
+          <div class="cast">
+            <img src="../Images/shuttle.png" width="150" alt="">
+            <img src="../Images/alien.png" width="92" alt="">
+            <img src="../Images/alien2.png" width="124" alt="">
+            <img src="../Images/alien3.png" width="110" alt="">
+          </div>
+        </div>
+      </div>`;
+  }
+</script>
+</body>
+</html>
